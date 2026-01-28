@@ -1,0 +1,23 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/raw/:id"
+  to = "/.netlify/functions/raw?id=:id"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/view/:id"
+  to = "/view.html"
+  status = 200
+  force = true
